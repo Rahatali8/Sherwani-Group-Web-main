@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   Sherwani Group — Design System (Tailwind v4 CSS-first config)
+   =========================================================================== */
+
+:root {
+  --bg: #0a0a0a; /* near-black base */
+  --surface: #141414; /* cards / sections */
+  --gold: #c9a227; /* primary accent */
+  --gold-soft: #e8d49a; /* highlights */
+  --text: #f5f5f0; /* off-white */
+  --muted: #8a8a85; /* secondary text */
+}
+
+@theme inline {
+  /* Colors -> usable as bg-bg, bg-surface, text-gold, text-gold-soft, text-text, text-muted, border-gold ... */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+
+  /* Fonts -> font-display, font-body, font-ui, default font-sans */
+  --font-display: var(--font-anton), "Bebas Neue", sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-ui: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Base styles -------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Lenis drives scrolling; keep native smooth off to avoid conflicts */
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  overflow: visible;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Subtle, elegant scrollbar ------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--gold-soft));
+  border-radius: 999px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg);
+}
+
+/* Respect reduced motion preference --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Utility: gold-tinted gradient used as a graceful video/image placeholder */
+.placeholder-gradient {
+  background:
+    radial-gradient(
+      120% 120% at 70% 20%,
+      rgba(201, 162, 39, 0.18) 0%,
+      rgba(201, 162, 39, 0) 55%
+    ),
+    radial-gradient(
+      120% 120% at 10% 90%,
+      rgba(232, 212, 154, 0.1) 0%,
+      rgba(232, 212, 154, 0) 50%
+    ),
+    linear-gradient(160deg, #121008 0%, #0a0a0a 60%, #050505 100%);
+}
+
+/* Hide the native cursor while the custom gold cursor is active (fine pointers) */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Utility: animated gold gradient sweep for premium display text */
+.gold-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold) 25%,
+    var(--color-gold-soft) 50%,
+    var(--color-gold) 75%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5s linear infinite;
+}
+
+@keyframes goldShimmer {
+  to {
+    background-position: -220% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer {
+    animation: none;
+  }
+}
